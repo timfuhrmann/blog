@@ -155,6 +155,8 @@ const useHoistedVideo = ({ slotRef, videoUrl, isOpen, isHovered }: UseHoistedVid
 type HoistedVideoSourceProps = {
   slotRef: RefObject<HoistedVideoSlot>;
   videoUrl: string;
+  /** Names the video for assistive tech while the lightbox shows it. */
+  title: string;
   /** The lightbox is open. */
   isOpen: boolean;
   /** The pointer is over the thumbnail. */
@@ -173,6 +175,7 @@ type HoistedVideoSourceProps = {
 export const HoistedVideoSource = ({
   slotRef,
   videoUrl,
+  title,
   isOpen,
   isHovered,
   isInColor,
@@ -190,6 +193,7 @@ export const HoistedVideoSource = ({
       <video
         ref={setVideo}
         src={src}
+        aria-label={title}
         muted
         loop
         playsInline

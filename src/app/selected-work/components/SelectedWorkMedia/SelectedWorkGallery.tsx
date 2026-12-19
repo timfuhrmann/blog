@@ -70,6 +70,7 @@ export const SelectedWorkGallery = ({ entry, items }: SelectedWorkGalleryProps) 
           <HoistedVideoSource
             slotRef={previewSlotRef}
             videoUrl={previewVideoUrl}
+            title={preview.title || entry.title}
             isOpen={lightbox.isOpen}
             isHovered={isHovered}
             isInColor={lightbox.isInColor}

@@ -12,7 +12,8 @@ export const Marquee = () => {
   return (
     <div className="border-border-0 shrink-0 border-t">
       <div className="fluid-display-sm bg-layer-1 text-foreground-1 py-4 font-bold uppercase">
-        <div className="flex items-center overflow-hidden">
+        <p className="sr-only">Blog coming soon</p>
+        <div aria-hidden className="flex items-center overflow-hidden">
           {times(
             (rowIndex) => (
               <div

@@ -20,9 +20,11 @@ export const SelectedWork = ({ entries }: SelectedWorkProps) => (
         <Padded
           row={[2, 3]}
           size="lg"
-          className="border-border-0 relative z-10 flex items-end justify-between gap-4 border-b"
+          className="border-border-0 relative z-10 flex flex-wrap items-end justify-between gap-4 border-b"
         >
-          <h2 className="fluid-display-md font-black uppercase">Selected Work</h2>
+          <h2 className="fluid-display-md grow basis-[min-content] font-black uppercase">
+            Selected Work
+          </h2>
           <SelectedWorkNav trackRef={trackRef} />
         </Padded>
 

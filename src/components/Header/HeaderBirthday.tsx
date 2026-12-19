@@ -20,10 +20,10 @@ export const HeaderBirthday = () => {
     <>
       <button
         type="button"
-        aria-label="Toggle birthday"
         className="cursor-pointer"
         onClick={() => setShowBirthday((prevState) => !prevState)}
       >
+        <span className="sr-only">{showBirthday ? "Birthday: " : "Time since birth: "}</span>
         {showBirthday ? "1998/03/19" : <HeaderTimer since={BIRTHDAY} />}
       </button>
       {/* Runs during HTML parsing, before paint and before React loads. */}

@@ -44,6 +44,7 @@ export const GalleryItemMedia = ({
         muted={!isStage}
         ref={setInitialVolume}
         controls={isStage}
+        aria-label={isThumbnail ? undefined : item.title}
         aria-hidden={isThumbnail || undefined}
         playsInline
         preload="metadata"

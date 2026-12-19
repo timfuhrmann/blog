@@ -1,5 +1,6 @@
 "use client";
 
+import { useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { ArrowLeft, ArrowRight } from "react-feather";
 import { Button } from "@/components/Button";
@@ -11,9 +12,16 @@ type SelectedWorkNavProps = {
 // Sub-pixel slack so a card that's flush with the edge counts as "at" it.
 const EPSILON = 2;
 
+// `aria-disabled` rather than `disabled`, which would drop keyboard focus when
+// the last step disables the focused button. Only the border and icon dim, so
+// the focus ring keeps its full contrast.
+const DISABLED =
+  "aria-disabled:pointer-events-none aria-disabled:border-[currentColor]/15 aria-disabled:[&>svg]:opacity-30";
+
 export const SelectedWorkNav = ({ trackRef }: SelectedWorkNavProps) => {
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(true);
+  const shouldReduceMotion = useReducedMotion();
 
   // Where an in-flight smooth scroll is headed, so rapid clicks chain from
   // there instead of re-targeting the edge that scroll is already going to.
@@ -56,7 +64,7 @@ export const SelectedWorkNav = ({ trackRef }: SelectedWorkNavProps) => {
   // so uneven card widths and partially scrolled states still land flush.
   const step = (direction: -1 | 1) => {
     const track = trackRef.current;
-    if (!track) return;
+    if (!track || !(direction === 1 ? canNext : canPrev)) return;
 
     const max = track.scrollWidth - track.clientWidth;
     const from = pendingRef.current ?? track.scrollLeft;
@@ -70,19 +78,19 @@ export const SelectedWorkNav = ({ trackRef }: SelectedWorkNavProps) => {
     const target = Math.max(0, Math.min(max, edge ?? (direction === 1 ? max : 0)));
 
     pendingRef.current = target;
-    track.scrollTo({ left: target, behavior: "smooth" });
+    track.scrollTo({ left: target, behavior: shouldReduceMotion ? "auto" : "smooth" });
   };
 
   return (
-    <div className="flex gap-2">
+    <div className="ml-auto flex gap-2">
       <Button
         hasIconOnly
         variant="outline"
         size="sm"
         aria-label="Previous project"
-        disabled={!canPrev}
+        aria-disabled={!canPrev}
         onClick={() => step(-1)}
-        className="disabled:pointer-events-none disabled:opacity-30"
+        className={DISABLED}
       >
         <ArrowLeft size={18} aria-hidden />
       </Button>
@@ -91,9 +99,9 @@ export const SelectedWorkNav = ({ trackRef }: SelectedWorkNavProps) => {
         variant="outline"
         size="sm"
         aria-label="Next project"
-        disabled={!canNext}
+        aria-disabled={!canNext}
         onClick={() => step(1)}
-        className="disabled:pointer-events-none disabled:opacity-30"
+        className={DISABLED}
       >
         <ArrowRight size={18} aria-hidden />
       </Button>

@@ -61,12 +61,15 @@ export const SelectedWorkLightbox = ({
         gallery.onIndexChange((gallery.index + d + gallery.items.length) % gallery.items.length);
     };
     const onKey = (e: KeyboardEvent) => {
-      e.stopPropagation();
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      // A focused video uses the arrow keys itself, to seek.
+      if (e.target instanceof HTMLVideoElement) return;
       if (e.key === "ArrowLeft") step(-1);
       if (e.key === "ArrowRight") step(1);
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    // Capture: Base UI's popup stops arrow keys from bubbling out of the dialog.
+    window.addEventListener("keydown", onKey, { capture: true });
+    return () => window.removeEventListener("keydown", onKey, { capture: true });
   }, [isOpen, gallery]);
 
   const step = (d: number) => {
@@ -111,6 +114,12 @@ export const SelectedWorkLightbox = ({
                     only picks up the backdrop after its fade has settled. Static strips in the page color
                     at both edges of the popup keep the toolbars unchanged on iOS. */}
                 <SafariToolbarStrip />
+
+                {gallery && (
+                  <output className="sr-only">
+                    {gallery.index + 1} of {gallery.items.length}: {title}
+                  </output>
+                )}
 
                 <div
                   className={cn(

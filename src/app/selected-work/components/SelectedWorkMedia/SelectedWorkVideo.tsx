@@ -54,6 +54,7 @@ export const SelectedWorkVideo = ({
         <HoistedVideoSource
           slotRef={slotRef}
           videoUrl={videoUrl}
+          title={title}
           isOpen={lightbox.isOpen}
           isHovered={isHovered}
           isInColor={lightbox.isInColor}
@@ -74,6 +75,7 @@ export const SelectedWorkVideo = ({
           // eslint-disable-next-line jsx-a11y/media-has-caption -- Contentful assets have no caption track available
           <video
             src={`${videoUrl}#t=0.001`}
+            aria-label={title}
             ref={setInitialVolume}
             controls
             playsInline
