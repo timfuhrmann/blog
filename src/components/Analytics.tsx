@@ -16,7 +16,7 @@ const beforeSend = (event: BeforeSendEvent) => {
 
 /**
  * Serve the script and its endpoints from a neutral first-party path, so ad
- * blockers that match `/_vercel/insights/*` let them through. `next.config.mjs`
+ * blockers that match `/_vercel/insights/*` let them through. `vercel.json`
  * rewrites `/m/*` back to Vercel's endpoints. Only in production: the rewrite
  * target exists on Vercel alone, and in development the package loads its
  * debug script from Vercel's CDN.
